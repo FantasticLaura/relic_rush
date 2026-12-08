@@ -6,6 +6,7 @@ Name: Laura G. Azzimonti Lillo
 ##########################################################################
 BUILD AND RUN
 ##########################################################################
+Platform: Ubuntuu (version: 26.04.01 LTS) in VirtualBox with ncurses library. 
 
 1. Install (only once): 
     sudo apt update
