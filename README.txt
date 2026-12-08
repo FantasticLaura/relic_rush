@@ -2,7 +2,6 @@ RELIC RUSH: THE ANCIENT VAULT
 COMP0204 - Introduction to Programming for Robotics and AI - Assessment #5
 
 Name: Laura G. Azzimonti Lillo
-Student ID: 26097501
 
 ##########################################################################
 BUILD AND RUN
