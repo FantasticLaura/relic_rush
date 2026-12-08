@@ -437,9 +437,8 @@ int game_set_heading(Game *g, int player, int dx, int dy) {
     if (player < 0 || player >= game_active_player_count(g) ||
         (dx == 0 && dy == 0) || (dx != 0 && dy != 0) ||
         dx < -1 || dx > 1 || dy < -1 || dy > 1) return 0; //dx and dy represent the headings, if both are == 0 (No mov) if both != 0 (diagonal - not allowed)
-    
-        /* TODO P2: update g->robots[player].heading and blocked. */
-        //Check if heading is the same. 
+
+    //Check if heading is the same. 
     if (g->robots[player].heading.x == dx && g->robots[player].heading.y == dy){
         return 0;
     }
@@ -463,7 +462,6 @@ int game_tick_ms(const Game *g) {
 
 /*UPDATING THE LEVEL OF THE ROUND*/
 static void update_level(Game *g) {
-    (void)g;
     
     if (g->level < MAX_LEVEL){
         int count_deliveries = 0;
@@ -486,8 +484,6 @@ static void update_level(Game *g) {
 /* Automatically act when ENTERING a reward cell or the robot's own base.
    Pickup does not score; delivery increases score and may advance the level. */
 static void resolve_cell(Game *g, int player) {
-    (void)g;
-    (void)player;
 
     int x_pos = g->robots[player].position.x;
     int y_pos = g->robots[player].position.y;
@@ -562,7 +558,7 @@ int game_move(Game *g, int player, int dx, int dy) {
 
     resolve_cell(g, player);
 
-    return 0; //change??? to return 1
+    return 1;
 }
 
 /* During each world tick, move in the CURRENT heading without

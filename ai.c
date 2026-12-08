@@ -16,7 +16,7 @@ static int enter_cost(const Game *g, Position p) {
     return 1 + (g->trap[p.y][p.x] ? 9 : 0);
 }
 
-/* TODO P4: Complete the two small search sections below before you
+/* Complete the two small search sections below before you
    expect this function to return meaningful routes. This interface returns
    1 if a route exists and optionally writes its NEXT cell and total cost.
    Each open map cell is a node with up to four neighbours. */
@@ -52,8 +52,7 @@ int search_next_step(const Game *g, Position start, Position target,
                 if (!game_walkable(g, x, y)) continue;
                 int n = cell_id(x, y);
                 if (visited[n]) continue;
-                /* TODO P4 - BFS (assessed):
-                   Mark this neighbour as visited, set its distance,
+                /*Mark this neighbour as visited, set its distance,
                    remember its parent, and push it onto the queue.
                    Use visited[n], distance[n], parent[n], queue[back++].
                    The queue, neighbour loop, start and destination are
@@ -87,7 +86,7 @@ int search_next_step(const Game *g, Position start, Position target,
                 int n = cell_id(npos.x, npos.y);
                 int cost = distance[current] + enter_cost(g, npos);
                 if (!visited[n] && cost < distance[n]) {
-                    /* TODO P4 - WEIGHTED SEARCH (assessed):
+                    /* WEIGHTED SEARCH:
                        Relax this edge by updating distance[n] and
                        parent[n] when a cheaper route has been found.
                        cost is already calculated using enter_cost().
@@ -164,29 +163,23 @@ void random_AI_movement(Game *g){ //chooses random movement in case it hasn't fo
     }
 }
 
-/* TODO P4: Human vs AI (BLUE only). Called at most once on a shared
-   movement tick (same speed as RED). This project provides
-   search_next_step() AFTER completing the BFS and weighted-search TODOs
-   above. Both the search implementation and AI decision logic are assessed.
+/* Human vs AI (BLUE only). Called at most once on a shared
+   movement tick (same speed as RED).
 
-   Core behaviour (for the basic AI requirement):
+   Behaviour:
      - if carrying a relic: choose BLUE's base as the goal
      - otherwise choose an active, reachable relic
      - use search_next_step() to find the next neighbouring tile
      - update heading and move at most ONE tile per shared tick
-
-   Possible improvements (the AI need not be perfect):
      - with fog enabled, only target relics on explored cells;
        if none is known, explore a reachable unknown cell
      - re-plan when walls, other players or goals change
      - handle a blocked robot by trying a different valid heading.
+ */
 
-   Important: the supplied pathfinding helper sees the true wall/trap map.
-   Fog hides unknown relic locations from target selection, not the full map.
-   Never claim this is fully unknown-map navigation. */
+/*implement one autonomous decision and movement*/
 void game_ai_step(Game *g) {
     if (g->mode != MODE_VS_AI) return;
-    /* TODO P4: implement one autonomous decision and movement. */
     
     Position start = g->robots[1].position;
     Position end;
@@ -203,7 +196,7 @@ void game_ai_step(Game *g) {
             int relic_x = g->relics[relic_num].position.x;
             int relic_y = g->relics[relic_num].position.y;
             if ((g->fog_enabled && !(g->explored[relic_y][relic_x])) || (g->relics[relic_num].active == 0)) continue;
-            int relic_cost = 1; //check placeholder value;
+            int relic_cost = 1; //placeholder value;
             Position next = start;
             if (!search_next_step(g, start, g->relics[relic_num].position, g->algorithm, &next, &relic_cost)) continue;
             if (relic_cost < lowest_cost){

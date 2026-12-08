@@ -16,7 +16,7 @@ Purpose: Header file that includes all the constants + definitions required for 
 
 
 #define MIN_COLS 80
-#define MIN_ROWS 35
+#define MIN_ROWS 30
 #define BOARD_X 1
 #define BOARD_Y 3
 #define PANEL_X 48

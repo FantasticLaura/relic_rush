@@ -91,7 +91,6 @@ static void sanitize_name(char *str) {
    in `name` (max size-1 chars, null terminated). Enter may keep the default.
    `sanitize_name` above is a provided helper you may reuse. */
 static void ask_name(char *name, size_t size, const char *prompt) {
-    /* TODO P1: display a prompt and call getnstr() safely. */
     timeout(-1);
     curs_set(1);
     echo();
@@ -417,7 +416,8 @@ static int process_key(Game *g, int key, int *pause, int *help, int *restart) {
     return 0;
 }
 
-/* Returns: 0=menu, 1=replay, 2=exit program. */
+/* Returns: 0=menu, 1=replay, 2=exit program.
+Show end screen: scores, winner, leaderboard, and commands like Replay, Quit and Main Menu*/
 static int end_screen(const Game *g, int save_ok) {
     timeout(100);
     for (;;) {
@@ -427,8 +427,6 @@ static int end_screen(const Game *g, int save_ok) {
             color_on(CP_GOLD);
             mvprintw(2, 6, "================ ROUND COMPLETE ================");
             color_off(CP_GOLD);
-            /* TODO P5: Show final score(s), player name(s), winner/draw
-               in two-player modes, and the game mode. */
             mvprintw(5, 8, "Mode: %s", mode_name(g->mode));
             attron(A_BOLD);
             attron(COLOR_PAIR(CP_RED));

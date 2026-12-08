@@ -2,6 +2,7 @@ RELIC RUSH: THE ANCIENT VAULT
 COMP0204 - Introduction to Programming for Robotics and AI - Assessment #5
 
 Name: Laura G. Azzimonti Lillo
+Student ID: 26097501
 
 ##########################################################################
 BUILD AND RUN
@@ -30,7 +31,7 @@ CONTROLS
 
 Menu:
     1 / 2 / 3       solo / two players / AI
-    A               change AI pathfanding algorithm
+    A               change AI pathfinding algorithm
     F               toggle fog
     T               change time from pre-defined settings
     +/-             adjust time by 10s (30s to 300s)
@@ -73,7 +74,7 @@ relic can be carry at a time.
 game speeds up, there are more traps and ruins.
 - Penalties: wall/boundary -2, robot -1 (once per hit), traps (-4)
 - Three modes: solo, two-player mode on one keyboard, human vs AI which
-uses iether BFS, Dijkstra or A* (traps cost more so weighted AI avoids
+uses either BFS, Dijkstra or A* (traps cost more so weighted AI avoids
 them).
 - HUD, pause/help/restart, game-over screen with the winner.
 - Leaderboard: top 10 scores displayed and stored in leaderboard.txt
