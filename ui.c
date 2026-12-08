@@ -106,13 +106,13 @@ static void ask_name(char *name, size_t size, const char *prompt) {
     
     int has_text = 0; 
     for (int i = 0; temp[i] != '\0'; i++){
-        if (!isspace((char)temp[i])) {has_text = 1; break;}
+        if (!isspace((unsigned char)temp[i])) {has_text = 1; break;}
     }
 
     if (!(has_text)) temp[0] = '\0'; /*if it doesn't have characters that aren't spaces, make it an empty string*/
 
     sanitize_name(temp);
-    
+
     if (strcmp(temp, "\0") != 0 && strcmp(temp, "") != 0 && strlen(temp) > 0){
         strcpy(name, temp); //only copy string when it is not the NULL character and it isn't empty and it is longer than 0
     }
