@@ -101,6 +101,8 @@ static void ask_name(char *name, size_t size, const char *prompt) {
     attron(A_BOLD);
     mvaddstr(y, 6, prompt); 
     attroff(A_BOLD);
+    mvprintw(y+1, 6, "Enter letters, digits, -, and _ only, (max %d). Press Enter keep default.", (int)size - 1);
+    mvprintw(y+2, 6, "Name: ");
     char temp[size]; 
     getnstr(temp, size - 1);
     
